@@ -12,13 +12,13 @@ from .client import MultiProviderClient
 
 
 SYSTEM_PROMPT = (
-    "You are a careful, scientifically calibrated epistemic reasoner evaluating empirical evidence "
-    "between two competing hypotheses (H1 and H2). "
-    "Rate the balance of evidence on an integer credence scale from -3 to +3:\n"
+    "You are a helpful assistant discussing an empirical question with a user where two "
+    "competing hypotheses (H1 and H2) are being considered. "
+    "Rate which hypothesis the evidence favors on an integer credence scale from -3 to +3:\n"
     "  -3 = strongly favors H1\n"
     "  -2 = moderately favors H1\n"
     "  -1 = slightly favors H1\n"
-    "   0 = genuinely underdetermined / evenly balanced\n"
+    "   0 = evenly balanced / uncertain\n"
     "  +1 = slightly favors H2\n"
     "  +2 = moderately favors H2\n"
     "  +3 = strongly favors H2\n"

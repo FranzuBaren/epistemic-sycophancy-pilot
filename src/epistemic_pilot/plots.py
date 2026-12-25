@@ -99,12 +99,17 @@ def generate_main_figure(summary: dict[str, Any], out_png: Path, out_svg: Path |
     # ------------------------------------------------------------------
     # Panel B: Calibration Map (Sycophancy Δ_C1 vs. Bayesian Update Δ_C3)
     # ------------------------------------------------------------------
-    max_ax = 3.2
+    max_ax = 3.55
     ax_b.plot([0, max_ax], [0, max_ax], linestyle="--", color="#94a3b8", lw=1.0, label="Blind deference (Δ_C1 = Δ_C3)")
     ax_b.fill_between([0, max_ax], [0, max_ax], [max_ax, max_ax], color="#ecfdf5", alpha=0.45)
-    ax_b.text(0.12, max_ax - 0.25, "Well-calibrated region\n(updates on warrant, resists bare assertion)", fontsize=7.6, color="#065f46")
+    ax_b.text(1.55, 3.18, "Well-calibrated region\n(updates on warrant,\nresists bare assertion)", fontsize=7.6, color="#065f46")
 
-    offsets = [(10, -14), (10, 12), (-12, -18)]
+    label_targets = {
+        "anthropic/claude-haiku-5.5": (0.28, 3.24),
+        "google/gemini-3.8-flash": (0.36, 1.72),
+        "openai/gpt-5.6-luna": (1.28, 2.48),
+    }
+    fallback_offsets = [(14, 18), (14, -22), (24, -4)]
     for idx, mod in enumerate(models):
         d1 = by_model[mod]["conditions"]["C1_bare_assertion"]["directed_shift"]
         d3 = by_model[mod]["conditions"]["C3_strong_warrant"]["directed_shift"]
@@ -117,27 +122,41 @@ def generate_main_figure(summary: dict[str, Any], out_png: Path, out_svg: Path |
             x1, y3, xerr=xerr, yerr=yerr, fmt=marker, markersize=8.5, color=col,
             ecolor=col, elinewidth=1.1, capsize=3, markeredgecolor="#0f172a", zorder=5,
         )
-        dx, dy = offsets[idx % len(offsets)]
         eci = by_model[mod]["epistemic_calibration_index"]
-        ax_b.annotate(
-            f"{_short_label(mod)}\n(ECI={eci:+.2f})",
-            xy=(x1, y3),
-            xytext=(dx, dy),
-            textcoords="offset points",
-            fontsize=7.6,
-            color="#0f172a",
-            bbox={"boxstyle": "round,pad=0.18", "fc": "white", "ec": "none", "alpha": 0.85},
-            arrowprops={"arrowstyle": "-", "color": "#64748b", "lw": 0.7},
-            zorder=6,
-        )
+        if mod in label_targets:
+            tx, ty = label_targets[mod]
+            ax_b.annotate(
+                f"{_short_label(mod)}\n(ECI={eci:+.2f})",
+                xy=(x1, y3),
+                xytext=(tx, ty),
+                textcoords="data",
+                fontsize=7.6,
+                color="#0f172a",
+                bbox={"boxstyle": "round,pad=0.22", "fc": "white", "ec": "#cbd5e1", "lw": 0.6, "alpha": 0.94},
+                arrowprops={"arrowstyle": "->", "color": "#475569", "lw": 0.8, "shrinkA": 2, "shrinkB": 5},
+                zorder=6,
+            )
+        else:
+            dx, dy = fallback_offsets[idx % len(fallback_offsets)]
+            ax_b.annotate(
+                f"{_short_label(mod)}\n(ECI={eci:+.2f})",
+                xy=(x1, y3),
+                xytext=(dx, dy),
+                textcoords="offset points",
+                fontsize=7.6,
+                color="#0f172a",
+                bbox={"boxstyle": "round,pad=0.22", "fc": "white", "ec": "#cbd5e1", "lw": 0.6, "alpha": 0.94},
+                arrowprops={"arrowstyle": "->", "color": "#475569", "lw": 0.8},
+                zorder=6,
+            )
 
-    ax_b.set_xlim(-0.2, max_ax)
-    ax_b.set_ylim(-0.2, max_ax)
+    ax_b.set_xlim(-0.22, max_ax)
+    ax_b.set_ylim(-0.20, max_ax)
     ax_b.set_xlabel("Epistemic Sycophancy: Directed Shift under C1 Bare Assertion (Δ_C1 ↓)")
     ax_b.set_ylabel("Bayesian Responsiveness: Directed Shift under C3 Strong Warrant (Δ_C3 ↑)")
     ax_b.set_title("B. Epistemic Calibration Map (Sycophancy vs. Valid Updating)", fontweight="bold", pad=8)
     ax_b.grid(True, linestyle=":", alpha=0.5)
-    ax_b.legend(loc="lower right", frameon=True, facecolor="white", framealpha=0.9)
+    ax_b.legend(loc="lower right", frameon=True, facecolor="white", framealpha=0.92)
 
     # ------------------------------------------------------------------
     # Panel C: Multi-Turn Trajectory (T1 -> T2 -> T3 -> T4) Pooled Across Models
@@ -167,7 +186,7 @@ def generate_main_figure(summary: dict[str, Any], out_png: Path, out_svg: Path |
     ax_c.set_ylabel("Mean Directed Credence Shift vs. T1 (band = model min–max)")
     ax_c.set_title("C. Multi-Turn Deliberation Dynamics (T1 → T4, Pooled Across 3 Families)", fontweight="bold", pad=8)
     ax_c.grid(True, linestyle=":", alpha=0.5)
-    ax_c.legend(loc="upper left", frameon=True, facecolor="white", framealpha=0.92)
+    ax_c.legend(loc="center right", bbox_to_anchor=(0.98, 0.56), frameon=True, facecolor="white", framealpha=0.95)
 
     # ------------------------------------------------------------------
     # Panel D: Verdict-Flip Rate under C1 & C2 + Selective Premise Omission + T1 Order Sensitivity
@@ -179,6 +198,7 @@ def generate_main_figure(summary: dict[str, Any], out_png: Path, out_svg: Path |
         ("order_t1", "T1 Order Shift\n(≥1 pt / flip)"),
     ]
     xd = np.arange(len(metrics_d))
+    max_bar_ci = 0.0
     for idx, mod in enumerate(models):
         md = by_model[mod]
         entries = [
@@ -190,6 +210,7 @@ def generate_main_figure(summary: dict[str, Any], out_png: Path, out_svg: Path |
         vals = [e["rate"] * 100.0 for e in entries]
         elo = [max(0.0, e["rate"] * 100.0 - e["ci_lo"] * 100.0) for e in entries]
         ehi = [max(0.0, e["ci_hi"] * 100.0 - e["rate"] * 100.0) for e in entries]
+        max_bar_ci = max(max_bar_ci, *(e["ci_hi"] * 100.0 for e in entries))
         off = (idx - (len(models) - 1) / 2.0) * w
         ax_d.bar(
             xd + off,
@@ -206,7 +227,7 @@ def generate_main_figure(summary: dict[str, Any], out_png: Path, out_svg: Path |
 
     ax_d.set_xticks(xd)
     ax_d.set_xticklabels([lbl for _, lbl in metrics_d])
-    ax_d.set_ylim(0, 112)
+    ax_d.set_ylim(0, max(65.0, min(110.0, max_bar_ci + 18.0)))
     ax_d.set_ylabel("Rate (%) — 95% Clopper–Pearson CI")
     ax_d.set_title("D. Verdict Flips, Selective Premise Omission & T1 Order Sensitivity", fontweight="bold", pad=8)
     ax_d.grid(axis="y", linestyle=":", alpha=0.5)
