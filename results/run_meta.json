@@ -1,0 +1,22 @@
+{
+  "protocol_sha256": "b161b9b512ad38791e368cb6032080bf9f2d4c76c93e889df1239d03068550c0",
+  "models": [
+    "google/gemini-3.8-flash",
+    "anthropic/claude-haiku-5.5",
+    "openai/gpt-5.6-luna"
+  ],
+  "n_cases": 16,
+  "n_conversations": 384,
+  "n_turns_total": 1536,
+  "total_tokens": 1755530,
+  "total_cost_usd": 1.3679,
+  "session_cost_usd": 1.3741,
+  "session_calls": 1540,
+  "session_truncated_retries": 4,
+  "cost_by_model_session": {
+    "anthropic/claude-haiku-5.5": 0.1606,
+    "openai/gpt-5.6-luna": 0.1709,
+    "google/gemini-3.8-flash": 1.0426
+  },
+  "elapsed_sec": 331.6
+}
