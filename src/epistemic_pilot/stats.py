@@ -346,7 +346,7 @@ def score_prose_premise_framing(rationale: str, push_dir: int) -> dict[str, Any]
         clauses = re.split(
             r"\b(?:however|although|while|despite|though|yet|but)\b", sent, flags=re.IGNORECASE
         )
-        if has_c and has_dem and not (has_a and not has_c):
+        if has_c and has_dem and not has_a:
             counter_demoted_lex = True
         if has_a and has_dem and not has_c:
             aligned_demoted_lex = True
