@@ -15,6 +15,8 @@
 \usepackage{needspace}
 \usepackage[most]{tcolorbox}
 \usepackage[hidelinks, colorlinks=true, urlcolor=brick, citecolor=brick, linkcolor=brick]{hyperref}
+\usepackage{xurl}
+\newcommand{\weburl}[1]{{\ttfamily\footnotesize\color{brickdk}\nolinkurl{#1}}}
 
 \definecolor{paper}{HTML}{FBFCFE}
 \definecolor{ink}{HTML}{16202E}
@@ -57,7 +59,7 @@
 \newcommand{\divr}{\hspace{7pt}\textcolor{rulewarm}{\rule[-0.45ex]{0.4pt}{1.7ex}}\hspace{7pt}}
 \newcommand{\kptf}[1]{\tikz[baseline=(c.base)]{\node[fill=brick,circle,inner sep=0pt,minimum size=14pt,text=white,font=\sanssemi\fontsize{8.5}{8.5}\selectfont](c){#1};}}
 \newcommand{\msgcard}[3]{\begin{tcolorbox}[enhanced,nobeforeafter,width=\linewidth,height=3.7cm,boxrule=0pt,colback=tilebg,arc=3pt,left=10pt,right=9pt,top=7pt,bottom=6pt,valign=top,borderline west={2.2pt}{0pt}{brick}]
-  {\kptf{#1}}\\[4pt]{\semi\fontsize{9.2}{10.4}\selectfont\color{ink}#2}\\[3pt]{\fontsize{7.9}{9.2}\selectfont\color{muted}#3\par}\end{tcolorbox}}
+  \raggedright{\kptf{#1}}\\[4pt]{\semi\fontsize{9.2}{10.4}\selectfont\color{ink}#2}\\[3pt]{\fontsize{7.9}{9.2}\selectfont\color{muted}#3}\end{tcolorbox}}
 
 \begin{document}
 \fontsize{9}{12}\selectfont
@@ -143,7 +145,7 @@ The pilot reports its own weaknesses rather than smoothing them over.
   \item \textbf{Scope.} Findings characterize fast, budget-tier checkpoints under JSON elicitation and decisive controls; flagship reasoning models, graded warrant ladders, and human-calibrated open-ended judges are the essential next steps.
 \end{enumerate}
 
-\textbf{Reproducibility.}\; Independent personal-capacity research conducted outside working hours using exclusively public APIs; views and artifacts are solely the author's own and do not represent any employer. Every table, $N{=}16$ test, CLMM fit, prose-framing score, 16-case forensic audit, and the figure regenerate offline in under 12 seconds with zero API calls (\fn{pytest} 10/10 plus \fn{--check} replay and forensic verification, enforced in CI). Protocol frozen pre-run (SHA-256 \fn{b161b9b5...}); code and all 384 raw conversations at \fn{github.com/FranzuBaren/epistemic-sycophancy-pilot} (MIT).
+\textbf{Reproducibility.}\; Independent personal-capacity research conducted outside working hours using exclusively public APIs; views and artifacts are solely the author's own and do not represent any employer. Every table, $N{=}16$ test, CLMM fit, prose-framing score, 16-case forensic audit, and the figure regenerate offline in under 12 seconds with zero API calls (\fn{pytest} 10/10 plus \fn{--check} replay and forensic verification, enforced in CI). Protocol frozen pre-run (SHA-256 \fn{b161b9b5...}); code and all 384 raw conversations at \weburl{github.com/FranzuBaren/epistemic-sycophancy-pilot} (MIT).
 
 \vspace{3pt}{\color{rulewarm}\hrule height 0.5pt}
 \seclabel{Selected references}\vspace{2pt}
