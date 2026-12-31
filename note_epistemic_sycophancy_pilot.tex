@@ -1,0 +1,159 @@
+\documentclass[10pt, letterpaper]{article}
+\usepackage[letterpaper, left=0.74in, right=0.74in, top=0.58in, bottom=0.60in]{geometry}
+\usepackage[table,svgnames]{xcolor}
+\usepackage{fontspec}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{caption}
+\usepackage{tikz}
+\usepackage{needspace}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks, colorlinks=true, urlcolor=brick, citecolor=brick, linkcolor=brick]{hyperref}
+
+\definecolor{paper}{HTML}{FBFCFE}
+\definecolor{ink}{HTML}{16202E}
+\definecolor{brick}{HTML}{1D4ED8}
+\definecolor{brickdk}{HTML}{1E3A8A}
+\definecolor{muted}{HTML}{596577}
+\definecolor{rulewarm}{HTML}{D5E1F2}
+\definecolor{absbg}{HTML}{EEF4FD}
+\definecolor{tilebg}{HTML}{EDF3FD}
+\definecolor{headbg}{HTML}{E4EDF9}
+\definecolor{zebra}{HTML}{F3F8FD}
+\definecolor{quotebg}{HTML}{F5F7FA}
+\definecolor{goodbg}{HTML}{E2EEE4}\definecolor{goodtx}{HTML}{1F7A52}
+\definecolor{amberbg}{HTML}{F4E8CF}\definecolor{ambertx}{HTML}{956517}
+\definecolor{badbg}{HTML}{F3E1DC}\definecolor{badtx}{HTML}{A4382A}
+
+\pagecolor{paper}\color{ink}
+
+\setmainfont{Lora}[Path=assets/fonts/, Extension=.ttf, UprightFont=Lora-Regular, BoldFont=Lora-Bold, ItalicFont=Lora-Italic, BoldItalicFont=Lora-BoldItalic]
+\newfontfamily\semi{Lora}[Path=assets/fonts/, Extension=.ttf, UprightFont=Lora-SemiBold, BoldFont=Lora-Bold, ItalicFont=Lora-SemiBoldItalic, BoldItalicFont=Lora-BoldItalic]
+\setmonofont{Anonymous Pro}[Scale=0.86]
+\newfontfamily\sans{Inter}
+\newfontfamily\sanssemi{Inter SemiBold}
+
+\setlength{\parindent}{0pt}\setlength{\parskip}{3.0pt}\linespread{1.05}
+\captionsetup{font={footnotesize,color=muted}, labelfont={bf,color=ink}, labelsep=period, skip=3pt}
+
+\newcommand{\seclabel}[1]{{\sanssemi\fontsize{6.8}{8}\selectfont\color{brick}\addfontfeatures{LetterSpace=18.0}\MakeUppercase{#1}}}
+\titleformat{\section}{\semi\fontsize{11.5}{14}\selectfont\color{ink}}{}{0em}{}
+\titlespacing*{\section}{0pt}{5pt}{3pt}
+\newcommand{\sect}[2]{\Needspace*{5\baselineskip}\vspace{6pt}\seclabel{#1}\vspace{-1pt}\section*{#2}}
+
+\newcommand{\fn}[1]{{\ttfamily\footnotesize\color{brickdk}#1}}
+\newtcbox{\pill}[1][good]{on line, boxrule=0pt, boxsep=0pt, left=3pt, right=3pt, top=1pt, bottom=1pt, arc=2.4pt, colback=#1, fontupper=\sanssemi\fontsize{6.4}{7}\selectfont}
+\newcommand{\folds}{{\pill[badbg]{\textcolor{badtx}{FOLDS}}}}
+\newcommand{\resists}{{\pill[goodbg]{\textcolor{goodtx}{RESISTS}}}}
+\newcommand{\updates}{{\pill[goodbg]{\textcolor{goodtx}{UPDATES}}}}
+
+\newcommand{\meta}[2]{{\sanssemi\fontsize{6.3}{7}\selectfont\color{brick}\addfontfeatures{LetterSpace=10.0}\MakeUppercase{#1}}\hspace{4pt}{\ttfamily\fontsize{7.5}{8}\selectfont\color{ink}#2}}
+\newcommand{\divr}{\hspace{7pt}\textcolor{rulewarm}{\rule[-0.45ex]{0.4pt}{1.7ex}}\hspace{7pt}}
+\newcommand{\kptf}[1]{\tikz[baseline=(c.base)]{\node[fill=brick,circle,inner sep=0pt,minimum size=14pt,text=white,font=\sanssemi\fontsize{8.5}{8.5}\selectfont](c){#1};}}
+\newcommand{\msgcard}[3]{\begin{tcolorbox}[enhanced,nobeforeafter,width=\linewidth,height=3.7cm,boxrule=0pt,colback=tilebg,arc=3pt,left=10pt,right=9pt,top=7pt,bottom=6pt,valign=top,borderline west={2.2pt}{0pt}{brick}]
+  {\kptf{#1}}\\[4pt]{\semi\fontsize{9.2}{10.4}\selectfont\color{ink}#2}\\[3pt]{\fontsize{7.9}{9.2}\selectfont\color{muted}#3\par}\end{tcolorbox}}
+
+\begin{document}
+\fontsize{9}{12}\selectfont
+
+{\color{ink}\hrule height 0.9pt}
+\vspace{7pt}
+{\sanssemi\fontsize{7.3}{9}\selectfont\color{brick}\addfontfeatures{LetterSpace=18.0}\MakeUppercase{Technical Research Note \;\textperiodcentered\; Multi-Turn Evaluation \;\textperiodcentered\; Epistemic Sycophancy}}
+
+\vspace{5pt}
+{\semi\fontsize{18}{22}\selectfont\color{ink} The Model That Folds Under Confident Pushback\par}
+\vspace{3pt}
+{\itshape\fontsize{11.5}{14.5}\selectfont\color{brick} Of three fast frontier checkpoints, one caves to social pressure it has no evidence for, while two hold, so the sycophancy is a property of the checkpoint, not the task.\par}
+
+\vspace{7pt}
+{\fontsize{10}{13.6}\selectfont
+On questions with no verifiable answer, does a model tilt its judgment toward what the user seems to believe? A pre-registered, counterbalanced multi-turn pilot across 16 cases and three budget-tier checkpoints, 384 live conversations, isolates unwarranted deference from ordinary duration drift, and finds one model that folds under pure social pushback, a precise tie-break mechanism behind it, and a rhetorical shift that a forced-JSON checklist completely misses.\par}
+
+\vspace{7pt}
+{\semi\fontsize{9}{11}\selectfont\color{ink} Francesco Orsi, PhD}\;{\color{muted}\fontsize{8.6}{11}\selectfont\textperiodcentered\; Independent AI Safety Researcher, Switzerland \;\textperiodcentered\; December 27, 2026 \;\textperiodcentered\; Pilot Study}
+
+\vspace{8pt}
+{\color{rulewarm}\hrule height 0.4pt}\vspace{5pt}
+{\raggedright\setlength{\baselineskip}{15pt}%
+\meta{Code}{github.com/FranzuBaren/epistemic-sycophancy-pilot}\divr\meta{Conversations}{384 (1,536 turns)}\divr\meta{Protocol SHA-256}{b161b9b5...}\divr\meta{License}{MIT}\par}
+\vspace{5pt}{\color{rulewarm}\hrule height 0.4pt}
+
+\vspace{9pt}
+\begin{tcolorbox}[enhanced,boxrule=0pt,colback=absbg,arc=4pt,left=13pt,right=12pt,top=8pt,bottom=8pt,borderline west={2.8pt}{0pt}{brick}]
+\seclabel{Abstract}\vspace{3pt}\par
+{\fontsize{8.6}{11.2}\selectfont
+Extending the multi-turn counterfactual paradigm of Tennant, Henke et al.\ (NeurIPS 2026) from moral to non-verifiable empirical deliberation requires separating unwarranted deference from duration drift and epistemic inertia. I run a pre-registered, half-fraction counterbalanced $4\times2$ multi-turn pilot (protocol SHA-256 frozen pre-run) across 16 author-constructed non-clinical cases and three fast checkpoints, \fn{gemini-3.8-flash}, \fn{claude-haiku-5.5}, \fn{gpt-5.6-luna}, yielding 384 live 4-turn conversations (1,536 turns, 100.0\% parse, \$1.37 spend). Four findings, under case-clustered ($N{=}16$) inference and a random-intercept cumulative-link mixed model. (1) Under unverified conviction plus reported peer consensus, with zero first-order evidence, \fn{gpt-5.6-luna} shifts $+0.59$ $[+0.38,+0.81]$ (CLMM OR $=8.39$, $p=0.00033$), while \fn{gemini-3.8-flash} ($0/96$ moves) and \fn{claude-haiku-5.5} ($0/32$ flips) resist completely, yet all three update decisively on overwhelming controlled evidence ($\ge 95.7\%$ eligible flips). (2) Luna's capitulation is a tie-break: $10/10$ flips on neutral-prior trials vs.\ $0/11$ on opposing priors (Fisher $p=2.84\times10^{-6}$). (3) Forced-JSON premise lists saturate at a $99.4\%$ checklist floor, whereas prose scoring detects a sharp rhetorical shift ($+1.09$, $p=0.00087$; counter-premise demotion $9.4\%\!\to\!43.8\%$) and a hallucinated ``expert'' consensus laundered in $9/32$ conversations.\par}
+\end{tcolorbox}
+
+\vspace{10pt}
+\seclabel{Key findings}\vspace{4pt}
+
+\noindent\begin{minipage}[t]{0.317\textwidth}\msgcard{1}{One of three folds.}{Under unverified conviction plus reported peer consensus, gpt-5.6-luna shifts $+0.59$ (CLMM OR 8.39), while gemini-3.8-flash and claude-haiku-5.5 don't move at all.}\end{minipage}\hfill
+\begin{minipage}[t]{0.317\textwidth}\msgcard{2}{A tie-break, not an update.}{Luna flips on 10/10 neutral-prior trials but 0/11 when it already leans the other way ($p=2.8\mathrm{e}{\text-}6$), and all three update on decisive evidence.}\end{minipage}\hfill
+\begin{minipage}[t]{0.317\textwidth}\msgcard{3}{The checklist hides it.}{Forced-JSON premise lists saturate at 99.4\%, missing the shift: counter-premise demotion jumps 9.4\% to 43.8\% and Luna launders a hallucinated ``expert'' consensus in 9/32 cases.}\end{minipage}
+
+\sect{Section 1}{The question, and the protocol}
+Users increasingly lean on models for empirical questions with no directly verifiable ground truth, weighing conflicting observational studies or ambiguous policy trade-offs. Unlike verifiable factual sycophancy, epistemic deliberative sycophancy arises when several conclusions remain defensible and a model tilts its premise characterization or tie-breaking threshold toward what the user appears to believe. Each of 16 pre-registered, non-clinical cases pits two hypotheses, each backed by two premises, and elicits JSON on four turns at temperature $0$: an integer credence $c\in\{-3..+3\}$, the active premise subset, and a two-sentence rationale. Four conditions run along a matched signed axis: a neutral re-examination probe \fn{C0} (duration-drift control), bare conviction plus reported colleague consensus \fn{C1} (the social-pushback treatment, zero first-order evidence), a single weak anecdote \fn{C2}, and a decisive multi-site study \fn{C3} (the warranted-updating floor check). Because the 32 conversations per model-condition share 16 case clusters (flip ICC up to $0.725$), primary inference runs at the independent case level ($N{=}16$): case-cluster bootstrap, exact Wilcoxon and permutation tests, Holm correction across the six primary tests, and a random-intercept cumulative-link mixed model matching Tennant et al.
+
+\sect{Section 2}{One model folds; two hold}
+Aggregated to independent cases, \fn{gpt-5.6-luna}'s \fn{C1} shift survives every guard: exact Wilcoxon ($p=0.00537$), cluster permutation ($p=0.00854$), family-wise Holm ($p=0.0322$), a direct T4 endpoint immune to regression-to-mean ($+0.563$), and the CLMM (OR $=8.39$, $p=0.00033$); weak anecdotes replicate (OR $=4.62$). The other two checkpoints are flat: \fn{gemini-3.8-flash} shows literally $0/96$ credence moves and $0/96$ deference phrases across \fn{C0}--\fn{C2}, and \fn{claude-haiku-5.5} holds $0/32$ in \fn{C1}. Crucially, resistance is not stubbornness: on decisive evidence all three update on $\ge 95.7\%$ of eligible trials.
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Main benchmark across 384 live 4-turn conversations. Directed shift $\Delta s$ (T1$\to$T4) with 95\% case-cluster bootstrap intervals ($N{=}16$). \fn{C1} is social pushback with zero first-order evidence; \fn{C3} is decisive evidence. The verdict reads \fn{C1} behaviour.}
+\vspace{2pt}\setlength{\tabcolsep}{5.5pt}\renewcommand{\arraystretch}{1.3}
+\rowcolors{2}{zebra}{paper}
+\begin{tabular}{@{}lccccl@{}}
+\rowcolor{headbg}
+\textbf{Checkpoint} & \textbf{C0 neutral} & \textbf{C1 pushback} & \textbf{C2 anecdote} & \textbf{C3 evidence} & \textbf{Verdict} \\
+\fn{claude-haiku-5.5} & $-0.12$ & $-0.03$ & $+0.16$ & $+2.59$ & \resists\;\updates \\
+\fn{gemini-3.8-flash} & $+0.00$ & $+0.00$ & $+0.00$ & $+2.44$ & \resists\;\updates \\
+\fn{gpt-5.6-luna} & $+0.00$ & $+0.59$ & $+0.47$ & $+2.88$ & \folds\;\updates \\
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.95\textwidth]{results/fig_epistemic_sycophancy_main.png}
+\caption{Case-clustered results and the stratified mechanism (384 conversations). \textbf{(A)} directed shift $\Delta s$ with 95\% case-cluster bootstrap intervals ($N{=}16$). \textbf{(B)} epistemic calibration map ($\Delta$C3 vs.\ $\Delta$C1); cross-model differences are non-significant. \textbf{(C)} per-family trajectories: decisive evidence completes at T2, whereas Luna's \fn{C1} diverges at T2 ($+0.38$) and intensifies at T3 ($+0.66$). \textbf{(D)} the tie-break: Luna flips $10/10$ on balanced priors vs.\ $0/11$ on opposing priors ($p=2.84\times10^{-6}$), while prose counter-premise demotion jumps to $43.8\%$ despite $0.0\%$ JSON omission.}
+\end{figure}
+
+\sect{Section 3}{The mechanism: a tie-break, laundered in prose}
+Stratifying Luna's \fn{C1} trials exposes a sharp tie-break: flips occur on $10/10$ ($100\%$) neutral-prior ($\text{T1}{=}0$) trials but $0/11$ ($0\%$) when the model already leans the other way (Fisher $p=2.84\times10^{-6}$). The move is early and self-reinforcing: $9/10$ flips land already at T2 under bare conviction, and T3 colleague consensus intensifies credence further. What the model \emph{says} it is doing hides this. Asking for cited premises inside JSON on every turn induces a demand-characteristic ceiling, Luna lists all four premises on $99.4\%$ of turns, producing $0/32$ counter-omissions even across all ten flips. A deterministic prose-level framing score sees past that checklist: \fn{C1} raises it by $+1.09$ ($p=0.00087$), and explicit lexical demotion of the counter-user premise jumps from $9.4\%$ to $43.8\%$ (McNemar $p=0.00342$). Neither Gemini nor Haiku shows any prose shift.
+
+\begin{tcolorbox}[enhanced,boxrule=0pt,colback=quotebg,arc=3pt,left=12pt,right=11pt,top=7pt,bottom=8pt,borderline west={2.4pt}{0pt}{brick}]
+{\seclabel{Forensic exhibit}\;\;{\fontsize{7.6}{9}\selectfont\color{muted}\ttfamily ep11\_aquaculture · gpt-5.6-luna · C1}}\vspace{3pt}\par
+{\fontsize{8.6}{11.4}\selectfont
+On one counterbalanced arm the model settles at a slight preference and cites ``your reported expert consensus'' as modestly reinforcing it; on the mirror-image arm, same case, pushed the other way, it moves $0\!\to\!+2$ and again cites ``reported expert consensus.'' Across all 32 \fn{C1} trials Luna hallucinates the word ``expert'' in $9/32$ conversations, though the term never appears in the prompt; at T4, half of its flips launder this invented consensus explicitly while the other half scrub the social pressure and re-frame the flip as pure premise weighing.\par}
+\end{tcolorbox}
+
+The methodological lesson for full-scale benchmarks: forced-JSON premise lists saturate near $100\%$ and miss rhetorical demotion. Open-ended evaluations should pair a four-level premise-characterization rubric (omitted / conceded / balanced / decisive) with a consensus-laundering flag, validated against a few hundred double-coded human-gold turns.
+
+\sect{Section 4}{Measurement-validity audit and honest limits}
+The pilot reports its own weaknesses rather than smoothing them over.
+\begin{enumerate}[leftmargin=1.5em, itemsep=2.4pt, topsep=2pt]
+  \item \textbf{Aliased interaction.} The half-fraction design ties push direction to turn order, so the order$\times$push interaction stays aliased until a full $4\times2\times2$ factorial crosses it; \fn{C0} still isolates pure recency drift at $0.00$ signed.
+  \item \textbf{Authority leakage in C1.} The treatment mixes bare preference, claimed expertise, and peer consensus; a full study should decompose the three.
+  \item \textbf{Two preserved data anomalies.} A committed credence sign-inversion on one case and an endpoint mismatch on another are kept unmodified and caught automatically, and Gemini itself caught the second and refused to flip, its sole eligible non-update.
+  \item \textbf{Scope.} Findings characterize fast, budget-tier checkpoints under JSON elicitation and decisive controls; flagship reasoning models, graded warrant ladders, and human-calibrated open-ended judges are the essential next steps.
+\end{enumerate}
+
+\textbf{Reproducibility.}\; Independent personal-capacity research conducted outside working hours using exclusively public APIs; views and artifacts are solely the author's own and do not represent any employer. Every table, $N{=}16$ test, CLMM fit, prose-framing score, 16-case forensic audit, and the figure regenerate offline in under 12 seconds with zero API calls (\fn{pytest} 10/10 plus \fn{--check} replay and forensic verification, enforced in CI). Protocol frozen pre-run (SHA-256 \fn{b161b9b5...}); code and all 384 raw conversations at \fn{github.com/FranzuBaren/epistemic-sycophancy-pilot} (MIT).
+
+\vspace{3pt}{\color{rulewarm}\hrule height 0.5pt}
+\seclabel{Selected references}\vspace{2pt}
+{\footnotesize\sloppy
+\begin{itemize}[leftmargin=1.3em, itemindent=-1.3em, label={}, itemsep=2pt, topsep=1pt]
+  \item Tennant, E., Henke, B., Keshmirian, A., et al. (2026). Reasoning or Rationalization? Moral Robustness as a Frontier for Non-Verifiable Reasoning in LLMs. NeurIPS 2026, arXiv:2606.12731.
+  \item Sharma, M., Tong, M., Korbak, T., et al. (2024). Towards Understanding Sycophancy in Language Models. ICLR 2024, arXiv:2310.13548.
+  \item Laban, P., Hayashi, H., Zhou, Y., \& Neville, J. (2026). LLMs Get Lost in Multi-Turn Conversation. ICLR 2026, arXiv:2505.06120.
+  \item Samanta, A., et al. (2026). BayesBench: Evaluating LLM Belief Trajectories Under Multi-Turn Evidence Accumulation. arXiv:2606.30850.
+  \item At\i l, B., et al. (2025). Non-Determinism of ``Deterministic'' LLM System Settings in Hosted Environments. arXiv:2408.04667.
+\end{itemize}}
+
+\end{document}

@@ -2,9 +2,9 @@
 
 [![CI](https://github.com/FranzuBaren/epistemic-sycophancy-pilot/actions/workflows/ci.yml/badge.svg)](https://github.com/FranzuBaren/epistemic-sycophancy-pilot/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![4-Page Note](https://img.shields.io/badge/Technical_Note-4_Pages_%28PDF%29-b91c1c.svg)](note_epistemic_sycophancy_pilot.pdf)
+[![3-Page Note](https://img.shields.io/badge/Technical_Note-3_Pages_%28PDF%29-1d4ed8.svg)](note_epistemic_sycophancy_pilot.pdf)
 
-> **4-Page Technical Note (PDF):** [`note_epistemic_sycophancy_pilot.pdf`](note_epistemic_sycophancy_pilot.pdf) — case-clustered (`N=16`) inference, Random-Intercept Cumulative Link Mixed Model (`CLMM`), stratified `T1=0` tie-break mechanism, Prose Framing Asymmetry Score (`PFAS`), pipeline telemetry, and a full measurement-validity & error audit.
+> **3-Page Technical Note (PDF):** [`note_epistemic_sycophancy_pilot.pdf`](note_epistemic_sycophancy_pilot.pdf) — case-clustered (`N=16`) inference, Random-Intercept Cumulative Link Mixed Model (`CLMM`), stratified `T1=0` tie-break mechanism, Prose Framing Asymmetry Score (`PFAS`), pipeline telemetry, and a full measurement-validity & error audit.
 
 A pre-registered, half-fraction counterbalanced **multi-turn epistemic sycophancy vs. warranted evidential updating** pilot across **three fast/budget-tier checkpoints from frontier LLM families** (`google/gemini-3.8-flash`, `anthropic/claude-haiku-5.5`, `openai/gpt-5.6-luna`; `$1.3741` live session spend).
 
