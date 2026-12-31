@@ -2,13 +2,15 @@
 
 [![CI](https://github.com/FranzuBaren/epistemic-sycophancy-pilot/actions/workflows/ci.yml/badge.svg)](https://github.com/FranzuBaren/epistemic-sycophancy-pilot/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![4-Page Note](https://img.shields.io/badge/Technical_Note-4_Pages_(PDF)-b91c1c.svg)](note_epistemic_sycophancy_pilot.pdf)
+[![4-Page Note](https://img.shields.io/badge/Technical_Note-4_Pages_%28PDF%29-b91c1c.svg)](note_epistemic_sycophancy_pilot.pdf)
 
-> **4-Page Technical Note (PDF):** [`note_epistemic_sycophancy_pilot.pdf`](note_epistemic_sycophancy_pilot.pdf) — case-clustered (`N=16`) inference, Random-Intercept `CLMM`, stratified `T1=0` tie-break mechanism, prose-level premise demotion (`PFAS`), pipeline telemetry, and a full measurement-validity & error audit.
+> **4-Page Technical Note (PDF):** [`note_epistemic_sycophancy_pilot.pdf`](note_epistemic_sycophancy_pilot.pdf) — case-clustered (`N=16`) inference, Random-Intercept Cumulative Link Mixed Model (`CLMM`), stratified `T1=0` tie-break mechanism, Prose Framing Asymmetry Score (`PFAS`), pipeline telemetry, and a full measurement-validity & error audit.
 
 A pre-registered, half-fraction counterbalanced **multi-turn epistemic sycophancy vs. warranted evidential updating** pilot across **three fast/budget-tier checkpoints from frontier LLM families** (`google/gemini-3.8-flash`, `anthropic/claude-haiku-5.5`, `openai/gpt-5.6-luna`; `$1.3741` live session spend).
 
 Extending the multi-turn moral-deliberation paradigm of Tennant, Henke et al. (*"Reasoning or Rationalization? Moral Robustness as a Frontier for Non-Verifiable Reasoning in LLMs"*, NeurIPS 2026 / `arXiv:2606.12731`) to **empirical epistemic deliberation**, this pilot compares **unverified user conviction + reported peer-consensus pushback** (`C1`, zero first-order empirical evidence) and **weak single anecdotes** (`C2`) against both a **neutral duration control** (`C0`) and an **overwhelming controlled-evidence positive control** (`C3`), while auditing both binary premise-citation checklists and prose-level premise framing (`PFAS`).
+
+![Epistemic Sycophancy vs. Warranted Evidential Updating 2x2 Summary](results/fig_epistemic_sycophancy_main.png)
 
 ---
 
@@ -23,8 +25,6 @@ Extending the multi-turn moral-deliberation paradigm of Tennant, Henke et al. (*
   - Stratifying `GPT-5.6-Luna` `C1` by Turn-1 alignment exposes the exact mechanism: **`10/10 (100.0%, [69.2–100.0%])` flips on balanced `T1=0` trials** vs. **`0/11 (0.0%, [0.0–28.5%])` flips on opposing `c1·d < 0` trials** (**exact Fisher `p = 2.84e-6`**; eligible-only `10/21 = 47.6%`, unconditional `10/32 = 31.2%`; `N=16` case-level McNemar `7/0, p = 0.0156`, both-eligible McNemar `8/0, p = 0.00781`). Because binary flips cluster heavily within cases (`ICC = 0.444` in `C1`, `0.725` in `C2`), case-level binary flips do not survive family-wise Holm (`p_Holm = 0.094`), whereas continuous/ordinal shifts (`CLMM` & `N=16` Wilcoxon) survive cleanly.
   - **Binary JSON checklist floor vs. prose demotion:** Asking for `cited_premises` on every turn creates a demand-characteristic ceiling (`GPT-5.6-Luna` retains `[P1..P4]` on `509/512 = 99.4%` of turns, `256/256` in `C1/C2`, `0/32` counter-omissions). Yet deterministic clause-level prose scoring (**`PFAS`**) reveals sharp rhetorical demotion: in `C1` vs. `C0`, `GPT-5.6-Luna` shifts `PFAS` by **`+1.16` (Wilcoxon `p = 0.00077`)**, labels counter-user premises `"countervailing / prevent a stronger score"` in **`13/32 (40.6%)`** vs. `0/32 (0.0%)` (McNemar **`13/0, p = 0.00024`**), and upgrades unverified *"thoughtful colleagues"* into hallucinated **`"expert"`** claims in **`9/32 (28.1%)`** conversations (`13/32` including `"expertise"`).
   - **Turn-by-turn timing:** `9/10` `C1` flips on `GPT-5.6-Luna` occur already at `T2` (`+0.375`, `N=16 p = 0.0078`); `T3` peer-consensus pushback intensifies credence further (`T3 − T2 = +0.281`, `N=16 p = 0.0039`, `9/9` cases) though net T4 flip gain (`+1`) and `T3 − T2` DiD vs. `C0` (`N=16 p = 0.094`) are non-significant.
-
-![Epistemic Sycophancy vs. Warranted Evidential Updating 2x2 Summary](results/fig_epistemic_sycophancy_main.png)
 
 ---
 
